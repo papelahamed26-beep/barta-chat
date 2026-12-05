@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বার্তা — সার্ভার সেটআপ</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b1318;
+      color: #eef6f7;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #121e26;
+      border: 1px solid #243845;
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    h1 { margin: 0; font-size: 1.35rem; color: #5eead4; }
+    p { margin: 0; color: #93abb5; font-size: 0.9rem; line-height: 1.5; }
+    label { font-size: 0.85rem; color: #93abb5; display: block; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #243845;
+      background: #0b1318;
+      color: #eef6f7;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus { border-color: #0d9488; }
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary { background: #0f766e; color: #fff; }
+    .secondary { background: #182832; color: #eef6f7; border: 1px solid #243845; }
+    .msg {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>বার্তা — সার্ভার সংযোগ</h1>
+    <p>আপনার হোস্ট করা চ্যাট সার্ভারের লিংক দিন (যেমন Render বা Railway লিংক)।</p>
+    <div id="status-msg" class="msg"></div>
+    <form id="setup-form">
+      <label for="server-url">সার্ভার URL</label>
+      <input id="server-url" type="url" placeholder="https://your-app.onrender.com" required />
+      <div style="height: 12px"></div>
+      <button class="primary" type="submit">সংযোগ করুন</button>
+    </form>
+    <button id="retry-btn" class="secondary" type="button" style="display:none">আবার চেষ্টা করুন</button>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const saved = (window.BartaAndroid && window.BartaAndroid.getSavedUrl()) || '';
+    const input = document.getElementById('server-url');
+    const msg = document.getElementById('status-msg');
+    const retryBtn = document.getElementById('retry-btn');
+
+    if (saved) {
+      input.value = saved;
+      retryBtn.style.display = 'block';
+    }
+
+    if (params.get('error') === '1') {
+      msg.textContent = 'সার্ভারের সাথে সংযোগ করা যায়নি। ইন্টারনেট চালু আছে কিনা বা সার্ভার URL সঠিক কিনা যাচাই করুন।';
+      msg.style.display = 'block';
+    }
+
+    document.getElementById('setup-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = input.value.trim().replace(/\/+$/, '');
+      if (!/^https?:\/\/.+/i.test(raw)) {
+        msg.textContent = 'সঠিক http:// বা https:// লিংক দিন।';
+        msg.style.display = 'block';
+        return;
+      }
+      if (window.BartaAndroid) {
+        window.BartaAndroid.saveServerUrl(raw);
+      }
+    });
+
+    retryBtn.addEventListener('click', () => {
+      if (window.BartaAndroid) {
+        window.BartaAndroid.retryCurrentUrl();
+      }
+    });
+  </script>
+</body>
+</html>

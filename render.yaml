@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: bangla-net-chat
+    runtime: node
+    plan: free
+    buildCommand: node -v
+    startCommand: node server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production

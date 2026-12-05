@@ -1,0 +1,18 @@
+{
+  "name": "বার্তা — ইন্টারনেট মেসেজ অ্যাপ",
+  "short_name": "বার্তা",
+  "description": "সিমের টাকা ছাড়াই ইন্টারনেটের মাধ্যমে রিয়েল-টাইম মেসেজিং ওয়েব ও PWA অ্যাপ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1318",
+  "theme_color": "#0f766e",
+  "lang": "bn",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

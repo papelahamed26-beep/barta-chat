@@ -1,0 +1,14 @@
+{
+  "name": "bangla-net-chat",
+  "version": "1.0.0",
+  "description": "Real-time internet messaging PWA powered by pure Node.js HTTP + WebSocket (RFC 6455)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/server.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
